@@ -345,15 +345,8 @@ body { background:
 .hero .glass-panel { display: inline-block; padding: 34px 38px 38px; border-radius: 22px; background: rgba(12, 13, 15, .38); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 30px 60px rgba(0, 0, 0, .35); }
 @media (max-width: 560px) { .hero .glass-panel { padding: 24px 20px 26px; border-radius: 18px; } }
 
-/* Tipografia: Cinzel nos títulos, Gill Sans no texto, Negrene em botões, preços e rótulos */
-h1, h2, h3, h4 { font-family: var(--title); font-weight: 600; letter-spacing: .02em; }
-h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.08; }
-h2 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.1; }
-.vol-hero h1 { font-size: clamp(36px, 5.2vw, 64px); }
-.vol-card h3 { font-size: 24px; }
+/* Tipografia: Barlow Condensed nos títulos, Cinzel só na citação, Gill Sans no texto, Negrene em botões, preços e rótulos */
 .big-quote { font-family: var(--title); font-weight: 400; }
-.faq summary { font: 600 21px/1.3 var(--title); }
-.about h3 { font-size: 20px; }
 body { font-size: 19px; }
 .btn { font: 500 15px/1 var(--brand); letter-spacing: .16em; }
 .btn.sm { font-size: 13px; }
@@ -362,8 +355,9 @@ body { font-size: 19px; }
 .price strong { font-weight: 500; letter-spacing: .02em; }
 .feature b { font: 500 38px/1 var(--brand); }
 .scale-notes li { font: 500 17px/1 var(--brand); }
-@media (max-width: 560px) { body { font-size: 18px; } .vol-card h3 { font-size: 20px; } }
+@media (max-width: 560px) { body { font-size: 18px; } }
 /* A e E clássicos (ss01) na Negrene para leitura; o Λ e o Ξ do logo ficam só no nome */
 .eyebrow, .nav a, .btn, .price, .feature b, .scale-notes li, .vol-card .num, .review-meta b, .announce b, .menu-toggle, details.more summary, .contact-form label, .subscribe-form, .site-footer, .tags li { font-feature-settings: "ss01" 1; }
 .sig, .sig-name { font-feature-settings: "ss01" 0; }
 .btn { white-space: nowrap; letter-spacing: .12em; }
+h1, h2, h3, h4, .faq summary { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
