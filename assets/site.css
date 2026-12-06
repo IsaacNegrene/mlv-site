@@ -361,3 +361,11 @@ body { font-size: 19px; }
 .sig, .sig-name { font-feature-settings: "ss01" 0; }
 .btn { white-space: nowrap; letter-spacing: .12em; }
 h1, h2, h3, h4, .faq summary { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+
+/* Volumes futuros (páginas ocultas) */
+.soon-box { grid-template-columns: 1fr; }
+.soon-box p { margin: 0; color: var(--muted); font-size: 16px; }
+.soon-badge { display: inline-block; justify-self: start; padding: 8px 16px; border-radius: 999px; font: 500 12px/1 var(--brand); letter-spacing: .26em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-feature-settings: "ss01" 1; }
+.line-names { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.line-names li { display: flex; align-items: baseline; gap: 12px; padding: 14px 18px; border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-line); font-size: 17px; }
+.line-names span { font: 500 12px/1 var(--brand); letter-spacing: .16em; color: var(--accent); font-feature-settings: "ss01" 1; }
