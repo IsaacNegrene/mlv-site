@@ -369,3 +369,6 @@ h1, h2, h3, h4, .faq summary { font-family: "Barlow Condensed", "Arial Narrow", 
 .line-names { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .line-names li { display: flex; align-items: baseline; gap: 12px; padding: 14px 18px; border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-line); font-size: 17px; }
 .line-names span { font: 500 12px/1 var(--brand); letter-spacing: .16em; color: var(--accent); font-feature-settings: "ss01" 1; }
+
+/* Vídeo de trechos nas páginas dos volumes */
+.vol-video video { width: 100%; aspect-ratio: 16 / 9; margin-top: 28px; border-radius: 16px; border: 1px solid var(--line); background: #000; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
