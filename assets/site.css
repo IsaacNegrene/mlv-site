@@ -79,7 +79,7 @@ section { padding: 96px 0; }
 .feature span { color: var(--muted); font-size: 16px; }
 
 /* volume cards */
-.volumes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
+.volumes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
 .vol-card { --accent: var(--vc); background: var(--bg-3); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
 .vol-card:hover { border-color: var(--vc); transform: translateY(-4px); }
 .vol-card .cover { display: block; aspect-ratio: 990/1400; overflow: hidden; background: #000; }
