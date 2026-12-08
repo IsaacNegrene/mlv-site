@@ -90,7 +90,7 @@ section { padding: 96px 0; }
 .vol-card h3 { margin: 8px 0 6px; font-size: 28px; }
 .vol-card .notes { font-size: 15px; color: var(--muted); margin-bottom: 16px; }
 .vol-card .btns { margin-top: auto; }
-.price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; font-family: var(--head); }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 16px; font-family: var(--head); }
 .price strong { font-size: 30px; }
 .price s { color: var(--muted); font-size: 19px; }
 .price small { color: var(--muted); font-size: 16px; letter-spacing: .05em; }
