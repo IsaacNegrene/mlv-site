@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=671cc81b">
+<link rel="stylesheet" href="/assets/site.css?v=f8989d5a">
 <style>:root{--accent:#3cd1ad}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.modernlinearvocabulary.com/#isaac", "name": "Isaac Negrene", "jobTitle": "Guitarrista, autor, produtor, arranjador e professor", "image": "https://www.modernlinearvocabulary.com/assets/web/foto-isaac-palco-sorrindo-pb.jpg?v=753a864f", "url": "https://www.modernlinearvocabulary.com/pt/#about", "sameAs": ["https://www.isaacnegrene.com/", "https://www.wikidata.org/wiki/Q142367386", "https://www.instagram.com/isaacnegrene/", "https://www.youtube.com/user/isaacnegrene", "https://www.facebook.com/isaacnegrene"], "memberOf": {"@type": "MusicGroup", "name": "Banda Black Rio"}}]}</script>
 </head>
@@ -91,6 +91,8 @@
       <input type="text" name="email_address_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="locale" value="pt">
       <input type="hidden" name="html_type" value="simple">
+      <label class="sr-only" for="nl-book-pt">Qual livro você quer?</label>
+      <input id="nl-book-pt" name="book" type="text" autocomplete="off" placeholder="Qual livro você quer? (opcional)">
       <label class="sr-only" for="nl-email-pt">Email</label>
       <input id="nl-email-pt" name="EMAIL" type="email" required autocomplete="email" placeholder="Seu e-mail">
       <button class="btn" type="submit">Inscrever</button>
@@ -173,6 +175,8 @@
       <input type="text" name="email_address_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="locale" value="pt">
       <input type="hidden" name="html_type" value="simple">
+      <label class="sr-only" for="nl-book-pt">Qual livro você quer?</label>
+      <input id="nl-book-pt" name="book" type="text" autocomplete="off" placeholder="Qual livro você quer? (opcional)">
       <label class="sr-only" for="nl-email-pt">Email</label>
       <input id="nl-email-pt" name="EMAIL" type="email" required autocomplete="email" placeholder="Seu e-mail">
       <button class="btn" type="submit">Inscrever</button>
@@ -201,7 +205,15 @@ document.querySelectorAll('form[data-ajax]').forEach(function (f) {
       var d = new FormData(); d.append('EMAIL', f.email.value); d.append('email_address_check', ''); d.append('locale', document.documentElement.lang.slice(0, 2)); d.append('html_type', 'simple');
       fetch(window.MLV_NEWSLETTER, { method: 'POST', body: d, mode: 'no-cors' }).catch(function () {});
     }
-    fetch(f.action, { method: 'POST', body: new FormData(f), mode: json ? 'cors' : 'no-cors', headers: json ? { 'Accept': 'application/json' } : {} })
+    var fd = new FormData(f), bk = f.querySelector('input[name=book]');
+    if (bk) {
+      fd.delete('book');
+      if (bk.value.trim()) {
+        var b = new FormData(); b.append('email', f.EMAIL.value); b.append('book', bk.value.trim()); b.append('subject', 'Newsletter – livro escolhido'); b.append('_language', document.documentElement.lang.slice(0, 2));
+        fetch("https://formspree.io/f/xoeegezg", { method: 'POST', body: b, headers: { 'Accept': 'application/json' } }).catch(function () {});
+      }
+    }
+    fetch(f.action, { method: 'POST', body: fd, mode: json ? 'cors' : 'no-cors', headers: json ? { 'Accept': 'application/json' } : {} })
       .then(function (r) { if (json && !r.ok) throw 0; st.textContent = st.dataset.ok; st.className = 'form-status ok'; f.reset(); })
       .catch(function () { st.textContent = st.dataset.err; st.className = 'form-status err'; })
       .finally(function () { btn.disabled = false; });

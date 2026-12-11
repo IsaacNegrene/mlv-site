@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=671cc81b">
+<link rel="stylesheet" href="/assets/site.css?v=f8989d5a">
 <style>:root{--accent:var(--c1)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.modernlinearvocabulary.com/vol1/"}, {"@type": "ListItem", "position": 2, "url": "https://www.modernlinearvocabulary.com/vol2/"}, {"@type": "ListItem", "position": 3, "url": "https://www.modernlinearvocabulary.com/vol3/"}, {"@type": "ListItem", "position": 4, "url": "https://www.modernlinearvocabulary.com/vol4/"}, {"@type": "ListItem", "position": 5, "url": "https://www.modernlinearvocabulary.com/vol5/"}, {"@type": "ListItem", "position": 6, "url": "https://www.modernlinearvocabulary.com/vol6/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.modernlinearvocabulary.com/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://www.modernlinearvocabulary.com/shop/"}]}]}</script>
 </head>
@@ -90,6 +90,8 @@
       <input type="text" name="email_address_check" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="locale" value="en">
       <input type="hidden" name="html_type" value="simple">
+      <label class="sr-only" for="nl-book-en">Which book do you want?</label>
+      <input id="nl-book-en" name="book" type="text" autocomplete="off" placeholder="Which book do you want? (optional)">
       <label class="sr-only" for="nl-email-en">Email</label>
       <input id="nl-email-en" name="EMAIL" type="email" required autocomplete="email" placeholder="Your email">
       <button class="btn" type="submit">Subscribe</button>
@@ -118,7 +120,15 @@ document.querySelectorAll('form[data-ajax]').forEach(function (f) {
       var d = new FormData(); d.append('EMAIL', f.email.value); d.append('email_address_check', ''); d.append('locale', document.documentElement.lang.slice(0, 2)); d.append('html_type', 'simple');
       fetch(window.MLV_NEWSLETTER, { method: 'POST', body: d, mode: 'no-cors' }).catch(function () {});
     }
-    fetch(f.action, { method: 'POST', body: new FormData(f), mode: json ? 'cors' : 'no-cors', headers: json ? { 'Accept': 'application/json' } : {} })
+    var fd = new FormData(f), bk = f.querySelector('input[name=book]');
+    if (bk) {
+      fd.delete('book');
+      if (bk.value.trim()) {
+        var b = new FormData(); b.append('email', f.EMAIL.value); b.append('book', bk.value.trim()); b.append('subject', 'Newsletter – livro escolhido'); b.append('_language', document.documentElement.lang.slice(0, 2));
+        fetch("https://formspree.io/f/xoeegezg", { method: 'POST', body: b, headers: { 'Accept': 'application/json' } }).catch(function () {});
+      }
+    }
+    fetch(f.action, { method: 'POST', body: fd, mode: json ? 'cors' : 'no-cors', headers: json ? { 'Accept': 'application/json' } : {} })
       .then(function (r) { if (json && !r.ok) throw 0; st.textContent = st.dataset.ok; st.className = 'form-status ok'; f.reset(); })
       .catch(function () { st.textContent = st.dataset.err; st.className = 'form-status err'; })
       .finally(function () { btn.disabled = false; });
